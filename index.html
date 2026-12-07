@@ -468,5 +468,106 @@ footer strong { color: var(--gold); }
   updateTeams();
 })();
 </script>
+
+<section id="mm-analysis-engine" style="background:#080d17;color:white;padding:45px 20px;font-family:Arial,sans-serif;">
+  <div style="max-width:1050px;margin:auto;">
+    <p style="color:#d6b36a;letter-spacing:3px;font-size:12px;">MATCHMIND AI / ANALYTICS ENGINE</p>
+    <h2 style="font-size:30px;">Match Analysis Engine</h2>
+    <p style="color:#aab4c4;">Compare team performance using the figures entered below.</p>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:25px;">
+      <div style="background:#111a29;padding:22px;border-radius:12px;border:1px solid #29364a;">
+        <h3 style="color:#d6b36a;">Home Team</h3>
+        <label>Team name</label>
+        <input id="mm-home-name" value="Manchester City" style="width:100%;box-sizing:border-box;padding:12px;margin:8px 0 15px;background:#080d17;color:white;border:1px solid #44516a;border-radius:6px;">
+        <label>Average goals scored per match</label>
+        <input id="mm-home-scored" type="number" min="0" max="10" step="0.1" value="1.8" style="width:100%;box-sizing:border-box;padding:12px;margin:8px 0 15px;background:#080d17;color:white;border:1px solid #44516a;border-radius:6px;">
+        <label>Average goals conceded per match</label>
+        <input id="mm-home-conceded" type="number" min="0" max="10" step="0.1" value="0.9" style="width:100%;box-sizing:border-box;padding:12px;margin:8px 0 15px;background:#080d17;color:white;border:1px solid #44516a;border-radius:6px;">
+      </div>
+
+      <div style="background:#111a29;padding:22px;border-radius:12px;border:1px solid #29364a;">
+        <h3 style="color:#d6b36a;">Away Team</h3>
+        <label>Team name</label>
+        <input id="mm-away-name" value="Arsenal" style="width:100%;box-sizing:border-box;padding:12px;margin:8px 0 15px;background:#080d17;color:white;border:1px solid #44516a;border-radius:6px;">
+        <label>Average goals scored per match</label>
+        <input id="mm-away-scored" type="number" min="0" max="10" step="0.1" value="1.5" style="width:100%;box-sizing:border-box;padding:12px;margin:8px 0 15px;background:#080d17;color:white;border:1px solid #44516a;border-radius:6px;">
+        <label>Average goals conceded per match</label>
+        <input id="mm-away-conceded" type="number" min="0" max="10" step="0.1" value="1.0" style="width:100%;box-sizing:border-box;padding:12px;margin:8px 0 15px;background:#080d17;color:white;border:1px solid #44516a;border-radius:6px;">
+      </div>
+    </div>
+
+    <p style="color:#aab4c4;font-size:12px;margin-top:15px;">For testing only: the prefilled figures are fictional demonstration data, not actual team statistics.</p>
+
+    <button id="mm-calculate" type="button" style="background:#d6b36a;color:#080d17;border:0;border-radius:7px;padding:15px 25px;font-weight:bold;cursor:pointer;margin-top:12px;">CALCULATE MATCH ANALYSIS</button>
+
+    <div id="mm-analysis-result" aria-live="polite" style="display:none;background:#111a29;border:1px solid #d6b36a;border-radius:12px;padding:22px;margin-top:25px;">
+      <p style="color:#d6b36a;font-size:12px;">DEMONSTRATION ANALYSIS</p>
+      <h3 id="mm-match-title"></h3>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center;margin:20px 0;">
+        <div><strong id="mm-home-prob" style="font-size:25px;color:#d6b36a;"></strong><p style="color:#aab4c4;font-size:12px;">Home win</p></div>
+        <div><strong id="mm-draw-prob" style="font-size:25px;color:#d6b36a;"></strong><p style="color:#aab4c4;font-size:12px;">Draw</p></div>
+        <div><strong id="mm-away-prob" style="font-size:25px;color:#d6b36a;"></strong><p style="color:#aab4c4;font-size:12px;">Away win</p></div>
+      </div>
+      <p id="mm-analysis-summary" style="color:#c3ccda;line-height:1.7;"></p>
+      <p style="color:#d6b36a;font-size:11px;">Experimental mathematical illustration only. Not a verified prediction or betting advice.</p>
+    </div>
+  </div>
+</section>
+
+<script>
+(function () {
+  const ids = [
+    'mm-home-name','mm-home-scored','mm-home-conceded',
+    'mm-away-name','mm-away-scored','mm-away-conceded'
+  ];
+
+  const button = document.getElementById('mm-calculate');
+  if (!button) return;
+
+  button.addEventListener('click', function () {
+    const fields = ids.map(id => document.getElementById(id));
+    if (fields.some(field => !field || !field.value.trim())) {
+      alert('Please complete all team details.');
+      return;
+    }
+
+    const values = fields.slice(1).map(field => Number(field.value));
+    if (values.some(value => !Number.isFinite(value) || value < 0 || value > 10)) {
+      alert('Please enter figures between 0 and 10.');
+      return;
+    }
+
+    const [hs, hc, as, ac] = values;
+    const homeScore = (hs + ac) / 2 + 0.2;
+    const awayScore = (as + hc) / 2;
+
+    const homeWeight = Math.exp(homeScore);
+    const awayWeight = Math.exp(awayScore);
+    const drawWeight = 0.8 * Math.exp(-Math.abs(homeScore - awayScore));
+    const total = homeWeight + awayWeight + drawWeight;
+
+    const homeP = Math.round(homeWeight / total * 100);
+    const drawP = Math.round(drawWeight / total * 100);
+    const awayP = 100 - homeP - drawP;
+
+    document.getElementById('mm-match-title').textContent =
+      fields[0].value.trim() + ' vs ' + fields[3].value.trim();
+
+    document.getElementById('mm-home-prob').textContent = homeP + '%';
+    document.getElementById('mm-draw-prob').textContent = drawP + '%';
+    document.getElementById('mm-away-prob').textContent = awayP + '%';
+
+    document.getElementById('mm-analysis-summary').textContent =
+      homeScore > awayScore
+        ? 'The entered figures give the home team a higher calculated performance score in this experimental model.'
+        : awayScore > homeScore
+        ? 'The entered figures give the away team a higher calculated performance score in this experimental model.'
+        : 'The entered figures give both teams similar calculated performance scores in this experimental model.';
+
+    document.getElementById('mm-analysis-result').style.display = 'block';
+  });
+})();
+</script>
  </body>
 </html>
