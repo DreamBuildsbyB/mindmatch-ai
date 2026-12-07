@@ -1,166 +1,395 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MATCHMIND AI | Smarter Sports Insights</title>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: #080d18;
-      color: #fff;
-    }
-    header {
-      padding: 22px 7%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px solid #242b38;
-    }
-    .logo { font-size: 22px; font-weight: bold; }
-    .logo span { color: #d6ad55; }
-    nav a {
-      color: #ccc;
-      text-decoration: none;
-      margin-left: 20px;
-      font-size: 14px;
-    }
-    .hero {
-      text-align: center;
-      padding: 90px 20px 75px;
-      background: radial-gradient(ellipse at top, #1c2940, #080d18 70%);
-    }
-    .tag {
-      color: #d6ad55;
-      letter-spacing: 3px;
-      font-size: 12px;
-    }
-    h1 {
-      font-size: clamp(38px, 7vw, 65px);
-      margin: 20px 0;
-    }
-    h1 span { color: #d6ad55; }
-    .hero p {
-      color: #b7bdc9;
-      line-height: 1.7;
-      max-width: 580px;
-      margin: 0 auto 30px;
-    }
-    .button {
-      display: inline-block;
-      background: #d6ad55;
-      color: #101522;
-      padding: 14px 27px;
-      border-radius: 5px;
-      text-decoration: none;
-      font-weight: bold;
-    }
-    section { padding: 55px 7%; }
-    .section-title { text-align: center; margin-bottom: 30px; }
-    .section-title h2 { font-size: 30px; }
-    .section-title p { color: #aab2c0; }
-    .cards {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 20px;
-    }
-    .card {
-      background: #121b2b;
-      border: 1px solid #283448;
-      border-radius: 10px;
-      padding: 25px;
-    }
-    .card h3 { color: #d6ad55; }
-    .card p { color: #b7bdc9; line-height: 1.6; }
-    .demo {
-      text-align: center;
-      color: #d6ad55;
-      font-size: 12px;
-      letter-spacing: 1px;
-    }
-    footer {
-      text-align: center;
-      padding: 30px 15px;
-      border-top: 1px solid #242b38;
-      color: #929baa;
-      font-size: 13px;
-      line-height: 1.7;
-    }
-    @media (max-width: 600px) {
-      header { padding: 18px; }
-      nav a { margin-left: 9px; font-size: 12px; }
-      .hero { padding-top: 65px; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d17">
+<meta name="description" content="MATCHMIND AI — Intelligent sports analysis, match insights and data-driven football intelligence.">
+<title>MATCHMIND AI | Think Beyond The Game</title>
+
+<style>
+:root {
+  --bg: #080d17;
+  --panel: #111a29;
+  --gold: #d6b36a;
+  --white: #f7f5ef;
+  --muted: #9ca8b9;
+  --line: rgba(255,255,255,.09);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--white);
+  font-family: Arial, Helvetica, sans-serif;
+}
+a { color: inherit; text-decoration: none; }
+button { font: inherit; }
+
+header {
+  min-height: 78px;
+  padding: 0 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+  background: rgba(8,13,23,.96);
+}
+.logo {
+  font-size: 22px;
+  font-weight: 900;
+  letter-spacing: 1.5px;
+}
+.logo span { color: var(--gold); }
+nav { display: flex; align-items: center; gap: 30px; }
+nav a { color: #c1c8d3; font-size: 13px; }
+nav a:hover { color: var(--gold); }
+.nav-button {
+  padding: 12px 18px;
+  border: 1px solid var(--gold);
+  border-radius: 4px;
+  color: var(--gold);
+}
+.hero {
+  min-height: 610px;
+  padding: 100px 8%;
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 80% 45%, rgba(39,62,83,.55), transparent 45%),
+    linear-gradient(120deg,#080d17 40%,#101d2b);
+}
+.hero:after {
+  content: "";
+  position: absolute;
+  width: 450px;
+  height: 450px;
+  border: 1px solid rgba(214,179,106,.16);
+  border-radius: 50%;
+  right: -100px;
+  top: 70px;
+  box-shadow: 0 0 0 45px rgba(214,179,106,.025),
+              0 0 0 90px rgba(214,179,106,.02);
+}
+.hero-content { max-width: 720px; position: relative; z-index: 1; }
+.eyebrow {
+  color: var(--gold);
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+}
+h1 {
+  font-size: clamp(46px,7vw,82px);
+  line-height: 1.04;
+  letter-spacing: -3px;
+  margin: 24px 0;
+}
+h1 span { color: var(--gold); }
+.hero p {
+  color: var(--muted);
+  font-size: 17px;
+  line-height: 1.8;
+  max-width: 570px;
+}
+.actions { display: flex; gap: 15px; flex-wrap: wrap; margin-top: 32px; }
+.btn {
+  display: inline-block;
+  padding: 16px 25px;
+  border-radius: 4px;
+  font-weight: bold;
+  font-size: 13px;
+  transition: .2s;
+}
+.btn-gold { background: var(--gold); color: #101521; }
+.btn-gold:hover { background: #f0d18d; transform: translateY(-2px); }
+.btn-outline { border: 1px solid #657083; color: white; }
+.btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+.trust {
+  padding: 22px 8%;
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  color: #b4bdc9;
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+.trust span:first-child { color: var(--gold); }
+
+section { padding: 85px 8%; }
+.section-heading { max-width: 650px; margin-bottom: 40px; }
+.section-heading h2 { font-size: clamp(30px,4vw,43px); margin: 15px 0; }
+.section-heading p { color: var(--muted); line-height: 1.8; }
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 20px;
+}
+.card {
+  padding: 30px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: linear-gradient(145deg,#152033,#0d1522);
+}
+.card-icon {
+  font-size: 27px;
+  margin-bottom: 20px;
+}
+.card h3 { font-size: 19px; margin-bottom: 12px; }
+.card p { color: var(--muted); line-height: 1.7; font-size: 14px; }
+
+.match-section { background: #0c1421; }
+.match-preview {
+  border: 1px solid rgba(214,179,106,.3);
+  border-radius: 9px;
+  background: #111c2c;
+  padding: 30px;
+}
+.preview-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--line);
+}
+.preview-label { color: var(--gold); font-size: 11px; letter-spacing: 2px; }
+.preview-status { color: #9eabba; font-size: 12px; }
+.preview-content {
+  padding: 35px 0;
+  text-align: center;
+}
+.preview-content h3 { font-size: 25px; }
+.preview-content p { color: var(--muted); line-height: 1.7; }
+.preview-note {
+  background: rgba(214,179,106,.08);
+  border: 1px solid rgba(214,179,106,.2);
+  color: #e5ca91;
+  padding: 14px;
+  border-radius: 5px;
+  font-size: 12px;
+  line-height: 1.7;
+}
+.membership {
+  text-align: center;
+  background: linear-gradient(140deg,#111b2a,#080d17);
+}
+.membership h2 { font-size: 38px; }
+.membership p {
+  color: var(--muted);
+  max-width: 600px;
+  margin: 15px auto 30px;
+  line-height: 1.8;
+}
+footer {
+  padding: 40px 8%;
+  border-top: 1px solid var(--line);
+  color: #8e9aab;
+  font-size: 12px;
+  line-height: 2;
+}
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  gap: 25px;
+  flex-wrap: wrap;
+}
+footer strong { color: var(--gold); }
+.disclaimer { margin-top: 20px; color: #788598; }
+
+@media(max-width:750px) {
+  header { padding: 20px 5%; flex-wrap: wrap; gap: 18px; }
+  nav { gap: 15px; flex-wrap: wrap; }
+  nav a { font-size: 12px; }
+  .hero { padding: 75px 6%; min-height: 550px; }
+  .hero:after { right: -300px; }
+  h1 { letter-spacing: -2px; }
+  section { padding: 65px 6%; }
+  .cards { grid-template-columns: 1fr; }
+  .trust { padding: 20px 6%; }
+}
+</style>
 </head>
+
 <body>
 
 <header>
-  <div class="logo">MATCHMIND <span>AI</span></div>
+  <a class="logo" href="#">MATCHMIND <span>AI</span></a>
   <nav>
-    <a href="#about">About</a>
-    <a href="#insights">Insights</a>
+    <a href="#about">Our Platform</a>
+    <a href="#analysis">Match Analysis</a>
+    <a href="#membership">Membership</a>
+    <a class="nav-button" href="#analysis">Explore</a>
   </nav>
 </header>
 
+<main>
+
 <div class="hero">
-  <div class="tag">INTELLIGENCE MEETS SPORT</div>
-  <h1>Think Beyond<br><span>The Game.</span></h1>
-  <p>
-    Discover a smarter way to understand sport.
-    MATCHMIND AI is being developed to bring
-    artificial intelligence, match statistics and
-    sports insights together.
-  </p>
-  <a class="button" href="#insights">Explore MATCHMIND AI</a>
+  <div class="hero-content">
+    <div class="eyebrow">The Future of Sports Intelligence</div>
+    <h1>THINK BEYOND<br><span>THE GAME.</span></h1>
+    <p>
+      Sports are more than scores. Discover the power of
+      data, intelligent analysis and performance insights
+      with MATCHMIND AI.
+    </p>
+    <div class="actions">
+      <a class="btn btn-gold" href="#analysis">EXPLORE THE PLATFORM</a>
+      <a class="btn btn-outline" href="#about">DISCOVER MORE</a>
+    </div>
+  </div>
+</div>
+
+<div class="trust">
+  <span>INTELLIGENCE</span>
+  <span>DATA-DRIVEN INSIGHTS</span>
+  <span>SPORTS ANALYTICS</span>
+  <span>GLOBAL AMBITION</span>
 </div>
 
 <section id="about">
-  <div class="section-title">
-    <h2>A Smarter Game Plan</h2>
-    <p>Data-driven sports analysis, made easier to understand.</p>
+  <div class="section-heading">
+    <div class="eyebrow">Why MATCHMIND AI</div>
+    <h2>A smarter perspective on sport.</h2>
+    <p>
+      We are developing a sports intelligence platform
+      designed to turn match data into understandable,
+      useful insights.
+    </p>
   </div>
+
   <div class="cards">
     <div class="card">
-      <h3>AI Analysis</h3>
-      <p>Our planned AI system will analyse match data and identify useful patterns.</p>
+      <div class="card-icon">✦</div>
+      <h3>AI-Powered Analysis</h3>
+      <p>
+        Our planned prediction technology will analyse
+        relevant sporting data to identify patterns
+        and performance trends.
+      </p>
     </div>
     <div class="card">
-      <h3>Match Insights</h3>
-      <p>Explore team form, statistics and performance trends.</p>
+      <div class="card-icon">◎</div>
+      <h3>Match Intelligence</h3>
+      <p>
+        Explore team performance, historical results,
+        statistics and match comparisons in one place.
+      </p>
     </div>
     <div class="card">
-      <h3>Performance Tracking</h3>
-      <p>We plan to track predictions against actual results to measure accuracy.</p>
+      <div class="card-icon">↗</div>
+      <h3>Accuracy Tracking</h3>
+      <p>
+        Measure predictions against actual sporting
+        outcomes and build a transparent performance
+        history.
+      </p>
     </div>
   </div>
 </section>
 
-<section id="insights">
-  <div class="section-title">
-    <h2>Coming Soon</h2>
-    <p>Your sports intelligence platform is taking shape.</p>
-  </div>
-  <div class="card">
-    <div class="demo">MATCHMIND AI PREVIEW</div>
-    <h3>Football Intelligence</h3>
+<section class="match-section" id="analysis">
+  <div class="section-heading">
+    <div class="eyebrow">The Intelligence Centre</div>
+    <h2>Inside the game.</h2>
     <p>
-      Match predictions, team comparisons and statistical
-      insights will appear here once our live data and
-      prediction systems are connected.
+      A preview of the match intelligence experience
+      we're building for football fans around the world.
     </p>
-    <p><strong>Status:</strong> Platform in development</p>
+  </div>
+
+  <div class="match-preview">
+    <div class="preview-top">
+      <div class="preview-label">MATCHMIND AI DASHBOARD</div>
+      <div class="preview-status">PLATFORM PREVIEW</div>
+    </div>
+    <div class="preview-content">
+      <div style="font-size:45px">⚽</div>
+      <h3>Football Intelligence</h3>
+      <p>
+        Match schedules, team form, statistical analysis
+        and AI-generated insights will appear here.
+      </p>
+    </div>
+    <div class="preview-note">
+      PREVIEW NOTICE: Live sports data and verified AI
+      predictions are not connected yet. This dashboard
+      will be activated when our data and prediction
+      systems are ready.
+    </div>
   </div>
 </section>
+
+<section id="membership" class="membership">
+  <div class="eyebrow">Your Game. A New Perspective.</div>
+  <h2>Intelligence is the advantage.</h2>
+  <p>
+    We're developing membership experiences for sports
+    fans who want deeper analysis, useful insights and
+    transparent prediction performance.
+  </p>
+  <a class="btn btn-gold" href="mailto:hello@matchmindai.com?subject=MATCHMIND%20AI%20Updates">
+    EXPRESS YOUR INTEREST
+  </a>
+</section>
+
+</main>
 
 <footer>
-  MATCHMIND AI © 2026<br>
-  Independent sports analysis and information.<br>
-  We do not accept bets or operate a gambling service.
-  Predictions are not guarantees of results.
+  <div class="footer-inner">
+    <div>
+      <div class="logo">MATCHMIND <span>AI</span></div>
+      <div>Think Beyond The Game.</div>
+    </div>
+    <div>
+      <strong>INDEPENDENT SPORTS INTELLIGENCE</strong><br>
+      South Africa · Worldwide Ambition
+    </div>
+  </div>
+  <div class="disclaimer">
+    MATCHMIND AI provides sports information and analysis.
+    We do not accept bets or operate a gambling service.
+    Predictions are estimates, not guarantees of outcomes.
+    Please enjoy sport responsibly.
+    <br><br>
+    © 2026 MATCHMIND AI. All rights reserved.
+  </div>
 </footer>
 
 </body>
 </html>
+
+Step 2 — Save the new design
+After pasting:
+1. Click Commit changes.
+2. Leave the commit message as it is.
+3. Select Commit directly to the main branch.
+4. Click Commit changes again.
+GitHub Pages should update your website automatically. Give it a few minutes, then refresh your website.
+
+Please tell me when you've saved it. Then we'll look at the new design together. ❤️
+
+One small note: the contact email in this design is a placeholder, so we'll replace it with a real business contact before launch.
+i dunno what i did wrong maar dit het liewer die screen groot gemaak
+Ag nee! 😂❤️ Don't panic. I think I know what happened.
+
+You may have opened the code in a larger view instead of copying it, or the code may not have pasted into GitHub.
+
+Let's fix it slowly. We won't lose your original project.
+First, tell me what happened:
+Which one describes what you see now?
+The code box became bigger, and I can see the code.
+The whole screen became bigger.
+I pasted the code, but nothing changed.
+I can't see the GitHub editor anymore.
+Continue
+We'll get it sorted. Please don't press Commit or delete anything yet. 💛
