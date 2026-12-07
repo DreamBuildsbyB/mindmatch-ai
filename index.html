@@ -394,5 +394,79 @@ footer strong { color: var(--gold); }
     </div>
   </div>
 </section>
+ 
+<section id="match-lab" style="background:#0b1220;color:white;padding:45px 20px;font-family:Arial,sans-serif;">
+  <div style="max-width:1050px;margin:auto;">
+    <p style="color:#d6b36a;letter-spacing:3px;font-size:12px;">MATCHMIND AI / MATCH LAB</p>
+    <h2 style="font-size:30px;">Explore Match Intelligence</h2>
+    <p style="color:#aab4c4;">Choose a competition and team to explore our demo analysis.</p>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px;margin-top:25px;">
+      <div>
+        <label for="mm-league" style="display:block;margin-bottom:8px;color:#d6b36a;">Select competition</label>
+        <select id="mm-league" style="width:100%;padding:13px;background:#111a29;color:white;border:1px solid #d6b36a;border-radius:8px;">
+          <option value="Premier League">Premier League</option>
+          <option value="Champions League">Champions League</option>
+          <option value="La Liga">La Liga</option>
+          <option value="South African Premiership">South African Premiership</option>
+        </select>
+      </div>
+      <div>
+        <label for="mm-team" style="display:block;margin-bottom:8px;color:#d6b36a;">Select team</label>
+        <select id="mm-team" style="width:100%;padding:13px;background:#111a29;color:white;border:1px solid #d6b36a;border-radius:8px;">
+          <option>Manchester City</option>
+          <option>Arsenal</option>
+          <option>Liverpool</option>
+          <option>Chelsea</option>
+        </select>
+      </div>
+    </div>
+
+    <div id="mm-result" style="background:#111a29;border:1px solid #29364a;border-radius:12px;padding:22px;margin-top:25px;">
+      <p style="color:#d6b36a;font-size:12px;">DEMO TEAM PROFILE</p>
+      <h3 id="mm-title" style="font-size:23px;">Manchester City</h3>
+      <p id="mm-competition" style="color:#aab4c4;">Premier League</p>
+      <p style="color:#aab4c4;line-height:1.7;">This is a demonstration profile. Real team statistics will be connected in a future update.</p>
+      <p style="color:#d6b36a;font-size:12px;">DEMONSTRATION DATA — NOT LIVE STATISTICS</p>
+    </div>
+  </div>
+</section>
+
+<script>
+(function () {
+  const league = document.getElementById('mm-league');
+  const team = document.getElementById('mm-team');
+  const title = document.getElementById('mm-title');
+  const competition = document.getElementById('mm-competition');
+
+  if (!league || !team || !title || !competition) return;
+
+  const teams = {
+    'Premier League': ['Manchester City', 'Arsenal', 'Liverpool', 'Chelsea'],
+    'Champions League': ['Real Madrid', 'Barcelona', 'Bayern Munich', 'Paris Saint-Germain'],
+    'La Liga': ['Real Madrid', 'Barcelona', 'Atletico Madrid', 'Sevilla'],
+    'South African Premiership': ['Mamelodi Sundowns', 'Orlando Pirates', 'Kaizer Chiefs', 'Stellenbosch FC']
+  };
+
+  function updateTeams() {
+    team.innerHTML = '';
+    teams[league.value].forEach(function (name) {
+      const option = document.createElement('option');
+      option.textContent = name;
+      team.appendChild(option);
+    });
+    updateProfile();
+  }
+
+  function updateProfile() {
+    title.textContent = team.value;
+    competition.textContent = league.value;
+  }
+
+  league.addEventListener('change', updateTeams);
+  team.addEventListener('change', updateProfile);
+  updateTeams();
+})();
+</script>
  </body>
 </html>
