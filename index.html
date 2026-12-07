@@ -532,7 +532,10 @@ footer strong { color: var(--gold); }
       return;
     }
 
-    const values = fields.slice(1).map(field => Number(field.value));
+    const values = fields.slice(1).map(field => {
+    const value = parseFloat(field.value.trim());
+    return Number.isFinite(value) ? value : NaN;
+});
     if (values.some(value => !Number.isFinite(value) || value < 0 || value > 10)) {
       alert('Please enter figures between 0 and 10.');
       return;
